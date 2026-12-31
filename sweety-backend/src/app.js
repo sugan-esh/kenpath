@@ -4,7 +4,8 @@ const authRoutes = require('./routes/authRoutes')
 const readingRoutes = require('./routes/readingRoutes')
 const userRoutes = require('./routes/userRoutes')
 const reportRoutes = require('./routes/reportRoutes')
-const { notFoundHandler, errorHandler } = require('./middleware/authMiddleware')
+const analyticsController = require('./controllers/analyticsController')
+const { requireAuth, notFoundHandler, errorHandler } = require('./middleware/authMiddleware')
 
 const app = express()
 
@@ -30,6 +31,8 @@ app.use('/api/auth', authRoutes)
 app.use('/api/readings', readingRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/reports', reportRoutes)
+app.get('/api/dashboard', requireAuth, analyticsController.getDashboard)
+app.get('/api/insights', requireAuth, analyticsController.getInsights)
 
 app.use(notFoundHandler)
 app.use(errorHandler)

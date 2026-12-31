@@ -84,6 +84,14 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/ai-insights"
+        element={
+          <ProtectedRoute>
+            <Home activeTabOverride="ai-insights" />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/profile"
         element={
           <ProtectedRoute>

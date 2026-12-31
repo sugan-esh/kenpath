@@ -15,7 +15,9 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/useAuth.js'
 import ReadingsModule from './readings/ReadingsModule.jsx'
+import Dashboard from '../pages/Dashboard.jsx'
 import Reports from '../pages/Reports.jsx'
+import AiInsights from '../pages/AiInsights.jsx'
 import Profile from '../pages/Profile.jsx'
 import './Home.css'
 
@@ -172,6 +174,10 @@ export function Home({ activeTabOverride = null }) {
       navigate('/reports')
       return
     }
+    if (tabId === 'ai-insights') {
+      navigate('/ai-insights')
+      return
+    }
     setActiveTabId(tabId)
     if (activeTabOverride) {
       navigate('/', { state: { tab: tabId } })
@@ -256,10 +262,14 @@ export function Home({ activeTabOverride = null }) {
             aria-labelledby={`sweety-tab-${activeTab.id}`}
             className="sweety-workspace"
           >
-            {activeTab.id === 'readings' ? (
+            {activeTab.id === 'dashboard' ? (
+              <Dashboard onNavigateTab={handleTabSelect} />
+            ) : activeTab.id === 'readings' ? (
               <ReadingsModule />
             ) : activeTab.id === 'reports' ? (
               <Reports />
+            ) : activeTab.id === 'ai-insights' ? (
+              <AiInsights />
             ) : activeTab.id === 'profile' ? (
               <Profile />
             ) : (
