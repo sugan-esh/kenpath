@@ -76,6 +76,14 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route
+        path="/reports"
+        element={
+          <ProtectedRoute>
+            <Home activeTabOverride="reports" />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/profile"
         element={
           <ProtectedRoute>

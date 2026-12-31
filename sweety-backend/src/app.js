@@ -3,6 +3,7 @@ const cors = require('cors')
 const authRoutes = require('./routes/authRoutes')
 const readingRoutes = require('./routes/readingRoutes')
 const userRoutes = require('./routes/userRoutes')
+const reportRoutes = require('./routes/reportRoutes')
 const { notFoundHandler, errorHandler } = require('./middleware/authMiddleware')
 
 const app = express()
@@ -13,6 +14,7 @@ app.use(
   cors({
     origin: allowedOrigin,
     credentials: true,
+    exposedHeaders: ['Content-Disposition'],
   }),
 )
 app.use(express.json({ limit: '1mb' }))
@@ -27,6 +29,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/readings', readingRoutes)
 app.use('/api/users', userRoutes)
+app.use('/api/reports', reportRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/useAuth.js'
 import ReadingsModule from './readings/ReadingsModule.jsx'
+import Reports from '../pages/Reports.jsx'
 import Profile from '../pages/Profile.jsx'
 import './Home.css'
 
@@ -167,6 +168,10 @@ export function Home({ activeTabOverride = null }) {
       navigate('/profile')
       return
     }
+    if (tabId === 'reports') {
+      navigate('/reports')
+      return
+    }
     setActiveTabId(tabId)
     if (activeTabOverride) {
       navigate('/', { state: { tab: tabId } })
@@ -253,6 +258,8 @@ export function Home({ activeTabOverride = null }) {
           >
             {activeTab.id === 'readings' ? (
               <ReadingsModule />
+            ) : activeTab.id === 'reports' ? (
+              <Reports />
             ) : activeTab.id === 'profile' ? (
               <Profile />
             ) : (
