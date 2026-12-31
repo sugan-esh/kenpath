@@ -1,0 +1,662 @@
+/* =========================================================
+   Sweety – Blood Glucose Tracker Registration Stylesheet
+   Palette:
+     Primary background: #E8F5F0
+     White:              #FFFFFF
+     Primary teal:       #176B5B
+     Dark text:          #183B35
+     Secondary text:     #71857E
+     Light accent:       #A7DCCB
+     Input border:       #DCE9E3
+   ========================================================= */
+
+.sweety-register {
+  --bg-mint: #e8f5f0;
+  --surface-white: #ffffff;
+  --teal-primary: #176b5b;
+  --teal-hover: #135a4c;
+  --text-dark: #183b35;
+  --text-secondary: #71857e;
+  --accent-light: #a7dccb;
+  --border-input: #dce9e3;
+  --error: #c2414b;
+  --error-bg: #fdf2f3;
+  --warning: #b7791f;
+  --good: #2b7a6b;
+
+  display: grid;
+  grid-template-columns: 45% 55%;
+  min-height: 100svh;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--surface-white);
+  box-sizing: border-box;
+}
+
+.sweety-register *,
+.sweety-register *::before,
+.sweety-register *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LEFT SECTION (45%) — Mint Brand & Healthcare Panel
+   ========================================================= */
+
+.sweety-brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 48px;
+  background-color: var(--bg-mint);
+  overflow: hidden;
+}
+
+/* Subtle decorative background circles */
+.sweety-decor {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.sweety-decor--top {
+  top: -110px;
+  right: -95px;
+  width: 300px;
+  height: 300px;
+  background-color: var(--accent-light);
+  opacity: 0.34;
+}
+
+.sweety-decor--bottom {
+  bottom: -120px;
+  left: -100px;
+  width: 320px;
+  height: 320px;
+  background-color: #ffffff;
+  opacity: 0.58;
+}
+
+.sweety-decor--ring {
+  bottom: 90px;
+  right: -48px;
+  width: 140px;
+  height: 140px;
+  border: 22px solid var(--accent-light);
+  opacity: 0.25;
+}
+
+.sweety-brand-panel__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Brand Logo */
+.sweety-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+}
+
+.sweety-logo__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--teal-primary);
+  color: var(--surface-white);
+  box-shadow: 0 8px 18px -6px rgba(23, 107, 91, 0.42);
+}
+
+.sweety-logo__text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+/* Headline & Supporting Copy */
+.sweety-brand-copy__heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.35vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+.sweety-brand-copy__subtitle {
+  margin: 14px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Illustration */
+.sweety-illustration {
+  width: 100%;
+  padding: 2px 0;
+}
+
+.sweety-illustration__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 32px rgba(24, 59, 53, 0.08));
+}
+
+/* Benefit List */
+.sweety-benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sweety-benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sweety-benefit-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: var(--surface-white);
+  color: var(--teal-primary);
+  border: 1px solid var(--border-input);
+  box-shadow: 0 3px 10px rgba(24, 59, 53, 0.05);
+}
+
+.sweety-benefit-item__text {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   RIGHT SECTION (55%) — White Registration Form Panel
+   ========================================================= */
+
+.sweety-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 48px;
+  background-color: var(--surface-white);
+}
+
+.sweety-form-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.sweety-form-header {
+  margin-bottom: 28px;
+}
+
+.sweety-form-header__title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--text-dark);
+}
+
+.sweety-form-header__subtitle {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Feedback Banner */
+.sweety-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.sweety-feedback--success {
+  background-color: var(--bg-mint);
+  border: 1px solid var(--accent-light);
+  color: var(--text-dark);
+}
+
+.sweety-feedback--error {
+  background-color: var(--error-bg);
+  border: 1px solid #f0cfd2;
+  color: var(--error);
+}
+
+.sweety-feedback__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--teal-primary);
+}
+
+/* Form Layout */
+.sweety-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sweety-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sweety-field--checkbox {
+  margin-top: 2px;
+}
+
+.sweety-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: -0.005em;
+}
+
+.sweety-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border-input);
+  border-radius: 12px;
+  background-color: var(--surface-white);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sweety-input-wrap:hover {
+  border-color: var(--accent-light);
+}
+
+.sweety-input-wrap:focus-within {
+  border-color: var(--teal-primary);
+  box-shadow: 0 0 0 3.5px rgba(167, 220, 203, 0.42);
+}
+
+.sweety-input-wrap.is-error {
+  border-color: var(--error);
+}
+
+.sweety-input-wrap.is-error:focus-within {
+  box-shadow: 0 0 0 3.5px rgba(194, 65, 75, 0.14);
+}
+
+.sweety-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.sweety-input-wrap:focus-within .sweety-input-icon {
+  color: var(--teal-primary);
+}
+
+.sweety-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 44px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.sweety-input--has-toggle {
+  padding-right: 46px;
+}
+
+.sweety-input::placeholder {
+  color: #93a6a0;
+}
+
+.sweety-toggle-btn {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.sweety-toggle-btn:hover {
+  color: var(--teal-primary);
+  background-color: var(--bg-mint);
+}
+
+.sweety-toggle-btn:focus-visible {
+  outline: 2px solid var(--teal-primary);
+  outline-offset: 1px;
+}
+
+/* Password Strength Indicator */
+.sweety-strength {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.sweety-strength__bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.sweety-strength__bar {
+  height: 4px;
+  border-radius: 999px;
+  background-color: #e6efeb;
+  transition: background-color 0.25s ease;
+}
+
+.sweety-strength__bar.is-weak {
+  background-color: #d96b73;
+}
+
+.sweety-strength__bar.is-fair {
+  background-color: #d69e2e;
+}
+
+.sweety-strength__bar.is-good {
+  background-color: #4f9e8d;
+}
+
+.sweety-strength__bar.is-strong {
+  background-color: var(--teal-primary);
+}
+
+.sweety-strength__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sweety-strength__hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.sweety-strength__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sweety-strength__label.is-weak {
+  color: var(--error);
+}
+
+.sweety-strength__label.is-fair {
+  color: var(--warning);
+}
+
+.sweety-strength__label.is-good {
+  color: var(--good);
+}
+
+.sweety-strength__label.is-strong {
+  color: var(--teal-primary);
+}
+
+/* Inline Error Message */
+.sweety-error {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--error);
+  line-height: 1.35;
+}
+
+/* Custom Accessible Checkbox */
+.sweety-checkbox {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sweety-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.sweety-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-input);
+  background-color: var(--surface-white);
+  color: var(--surface-white);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sweety-checkbox:hover .sweety-checkbox__box {
+  border-color: var(--teal-primary);
+}
+
+.sweety-checkbox__input:checked + .sweety-checkbox__box {
+  background-color: var(--teal-primary);
+  border-color: var(--teal-primary);
+}
+
+.sweety-checkbox__input:focus-visible + .sweety-checkbox__box {
+  box-shadow: 0 0 0 3.5px rgba(167, 220, 203, 0.55);
+  border-color: var(--teal-primary);
+}
+
+.sweety-checkbox__label {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Links */
+.sweety-link {
+  color: var(--teal-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.sweety-link:hover {
+  color: var(--teal-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sweety-link--bold {
+  font-weight: 600;
+}
+
+/* Primary Button */
+.sweety-submit-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--teal-primary);
+  color: var(--surface-white);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(23, 107, 91, 0.48);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.sweety-submit-btn:hover:not(:disabled) {
+  background-color: var(--teal-hover);
+  box-shadow: 0 12px 24px -10px rgba(23, 107, 91, 0.56);
+  transform: translateY(-1px);
+}
+
+.sweety-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sweety-submit-btn:focus-visible {
+  outline: 2px solid var(--teal-primary);
+  outline-offset: 2px;
+}
+
+.sweety-submit-btn:disabled {
+  background-color: #9bbcb3;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Footer Sign-In Prompt */
+.sweety-footer-prompt {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* Tablet: balanced tighter proportions */
+@media (max-width: 1023px) {
+  .sweety-register {
+    grid-template-columns: 42% 58%;
+  }
+
+  .sweety-brand-panel,
+  .sweety-form-panel {
+    padding: 40px 32px;
+  }
+
+  .sweety-brand-panel__inner {
+    gap: 22px;
+  }
+}
+
+/* Mobile: single-column with simplified branding header */
+@media (max-width: 767px) {
+  .sweety-register {
+    grid-template-columns: 1fr;
+    min-height: 100svh;
+  }
+
+  .sweety-brand-panel {
+    padding: 32px 24px 28px;
+  }
+
+  .sweety-decor--top {
+    top: -90px;
+    right: -80px;
+    width: 210px;
+    height: 210px;
+  }
+
+  .sweety-decor--bottom {
+    bottom: -100px;
+    left: -80px;
+    width: 200px;
+    height: 200px;
+  }
+
+  .sweety-decor--ring {
+    display: none;
+  }
+
+  .sweety-brand-panel__inner {
+    max-width: 420px;
+    gap: 16px;
+  }
+
+  .sweety-brand-copy__heading {
+    font-size: 1.5rem;
+  }
+
+  .sweety-brand-copy__subtitle {
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+
+  /* Simplify branding section on mobile so the form is immediately accessible */
+  .sweety-illustration,
+  .sweety-benefits {
+    display: none;
+  }
+
+  .sweety-form-panel {
+    align-items: flex-start;
+    padding: 32px 24px 48px;
+  }
+
+  .sweety-form-header {
+    margin-bottom: 22px;
+  }
+
+  .sweety-form-header__title {
+    font-size: 1.55rem;
+  }
+}
