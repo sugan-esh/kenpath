@@ -33,6 +33,7 @@ app.use('/api/users', userRoutes)
 app.use('/api/reports', reportRoutes)
 app.get('/api/dashboard', requireAuth, analyticsController.getDashboard)
 app.get('/api/insights', requireAuth, analyticsController.getInsights)
+app.post('/api/insights/chat', requireAuth, analyticsController.chatWithAi)
 
 app.use(notFoundHandler)
 app.use(errorHandler)

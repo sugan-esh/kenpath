@@ -33,9 +33,9 @@
 }
 
 .sweety-home-nav__inner {
-  max-width: 1120px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 15px 24px;
+  padding: 15px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -103,9 +103,9 @@
 }
 
 .sweety-tabs-bar__inner {
-  max-width: 1120px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -220,9 +220,9 @@
 
 /* Main container */
 .sweety-home-main {
-  max-width: 1120px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 48px 24px 72px;
+  padding: 32px 32px 64px;
 }
 
 /* Signed-in Workspace & Empty State */
