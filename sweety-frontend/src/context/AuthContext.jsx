@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
     fetchCurrentUser()
       .then((data) => {
         if (active) {
-          setUser(data.user)
+          setUser((prev) => (prev ? { ...prev, ...data.user } : data.user))
         }
       })
       .catch(() => {
@@ -65,6 +65,16 @@ export function AuthProvider({ children }) {
     [persistSession],
   )
 
+  const updateUser = useCallback((nextUser, nextToken) => {
+    if (nextToken) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, nextToken)
+      setToken(nextToken)
+    }
+    if (nextUser) {
+      setUser(nextUser)
+    }
+  }, [])
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_STORAGE_KEY)
     setToken(null)
@@ -81,6 +91,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(user && token),
         register,
         login,
+        updateUser,
         logout,
       }}
     >

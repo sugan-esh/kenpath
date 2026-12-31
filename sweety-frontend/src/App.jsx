@@ -51,6 +51,20 @@ function LoginRoute() {
   return <Login onLogin={handleLogin} registerHref="/register" />
 }
 
+function ProtectedRoute({ children }) {
+  const { isAuthenticated, loading } = useAuth()
+
+  if (loading) {
+    return <div className="sweety-auth-loading">Loading Sweety...</div>
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
+
+  return children
+}
+
 function AppRoutes() {
   const { loading } = useAuth()
 
@@ -61,6 +75,14 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Home activeTabOverride="profile" />
+          </ProtectedRoute>
+        }
+      />
       <Route path="/register" element={<RegisterRoute />} />
       <Route path="/login" element={<LoginRoute />} />
       <Route path="*" element={<Navigate to="/" replace />} />

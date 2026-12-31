@@ -85,6 +85,15 @@
   color: var(--text-dark);
   font-size: 0.875rem;
   font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sweety-user-chip:hover {
+  border-color: var(--teal-primary);
+  color: var(--teal-primary);
 }
 
 /* Workspace Tabs Bar */

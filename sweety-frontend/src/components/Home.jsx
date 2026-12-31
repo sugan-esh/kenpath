@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   Activity,
   ArrowRight,
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/useAuth.js'
 import ReadingsModule from './readings/ReadingsModule.jsx'
+import Profile from '../pages/Profile.jsx'
 import './Home.css'
 
 const FEATURES = [
@@ -147,13 +148,30 @@ function HeroPreviewCard() {
   )
 }
 
-export function Home() {
+export function Home({ activeTabOverride = null }) {
   const { user, isAuthenticated, logout } = useAuth()
-  const [activeTabId, setActiveTabId] = useState('dashboard')
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [activeTabId, setActiveTabId] = useState(
+    () => location.state?.tab || 'dashboard',
+  )
 
   const displayName = user?.fullName || user?.name || 'there'
-  const activeTab = WORKSPACE_TABS.find((tab) => tab.id === activeTabId) || WORKSPACE_TABS[0]
+  const effectiveTabId = activeTabOverride || activeTabId
+  const activeTab =
+    WORKSPACE_TABS.find((tab) => tab.id === effectiveTabId) || WORKSPACE_TABS[0]
   const ActiveTabIcon = activeTab.icon
+
+  const handleTabSelect = (tabId) => {
+    if (tabId === 'profile') {
+      navigate('/profile')
+      return
+    }
+    setActiveTabId(tabId)
+    if (activeTabOverride) {
+      navigate('/', { state: { tab: tabId } })
+    }
+  }
 
   return (
     <div className="sweety-home">
@@ -170,10 +188,10 @@ export function Home() {
           <nav className="sweety-home-nav__actions" aria-label="Account navigation">
             {isAuthenticated ? (
               <>
-                <span className="sweety-user-chip">
+                <Link to="/profile" className="sweety-user-chip">
                   <User size={15} aria-hidden="true" />
                   <span>{displayName}</span>
-                </span>
+                </Link>
                 <button
                   type="button"
                   onClick={logout}
@@ -211,7 +229,7 @@ export function Home() {
                     role="tab"
                     aria-selected={isActive}
                     aria-controls={`sweety-panel-${tab.id}`}
-                    onClick={() => setActiveTabId(tab.id)}
+                    onClick={() => handleTabSelect(tab.id)}
                     className={`sweety-tab ${isActive ? 'is-active' : ''}`}
                   >
                     <Icon size={17} strokeWidth={2} aria-hidden="true" />
@@ -235,6 +253,8 @@ export function Home() {
           >
             {activeTab.id === 'readings' ? (
               <ReadingsModule />
+            ) : activeTab.id === 'profile' ? (
+              <Profile />
             ) : (
               <>
                 <div className="sweety-workspace__header">
