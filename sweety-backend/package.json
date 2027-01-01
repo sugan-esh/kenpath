@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test tests/readings.api.test.js"
+    "test": "node --test tests/readings.api.test.js tests/users.api.test.js tests/reports.api.test.js tests/analytics.api.test.js"
   },
   "keywords": [],
   "author": "",
