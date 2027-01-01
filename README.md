@@ -255,3 +255,26 @@ All routes except `/api/health`, `/api/auth/register`, and `/api/auth/login` req
 | `GET` | `/api/users/profile` | Get user profile & preferences |
 | `PUT` | `/api/users/profile` | Update allowed profile fields & preferences |
 | `PUT` | `/api/users/change-password` | Verify current password and update bcrypt hash |
+
+---
+
+## Notes
+
+### Assumptions
+- **Single standard unit**: All blood glucose values are stored and displayed in **`mg/dL`** as integers between `40` and `600`.
+- **Structured daily slots**: Each user logs at most **4 readings per day** (`MORNING`, `AFTER_BREAKFAST`, `AFTER_LUNCH`, `AFTER_DINNER`), with one entry per slot per calendar date and no future dates allowed.
+- **Clinical reference thresholds**: Dashboard and AI Insights use standard ADA reference ranges (`70–180 mg/dL` Time in Range, `< 54` / `< 70` lows, `> 180` / `> 250` highs, `CV% < 36%`) for informational tracking only — not as medical diagnosis or treatment advice.
+- **Base `users` table**: The initial `users` table is created once during database setup before running `src/db/migrate.js`, which safely applies incremental migrations (`001` and `002`).
+- **Date handling & local timezone**: Reading dates are stored as SQL `DATE` and returned as `YYYY-MM-DD` strings to avoid timezone shift bugs between client and server.
+- **Notification preferences**: Email notification and daily reminder toggles are persisted in PostgreSQL, but outbound email/push delivery is intentionally out of scope.
+- **Optional Gemini API**: AI Insights works without an API key by falling back to deterministic local summaries; live conversational replies require `GEMINI_API_KEY`.
+
+### What I'd Improve With More Time
+- **Docker Compose setup**: Add Dockerfiles and a `docker-compose.yml` to spin up PostgreSQL, backend, and frontend in a single command.
+- **Automated frontend & CI tests**: Add React Testing Library tests for the reading form, auth flows, and report exports, plus a GitHub Actions workflow running tests, lint, and builds on every PR.
+- **Refresh tokens & rate limiting**: Move JWTs to `HttpOnly` cookies with short-lived access tokens + refresh rotation, and add rate limiting on auth and AI chat endpoints.
+- **Full database bootstrapping**: Add a `000_create_users.sql` migration so `node src/db/migrate.js` initializes a completely blank database in one step.
+- **Performance & background jobs**: Cache report aggregations in Redis (invalidated on reading writes) and schedule daily reminder jobs with BullMQ for users with fewer than 4 logged readings.
+- **Role-based access & richer context**: Add a **Doctor** role to view assigned patients' reports, plus optional meal/activity/medication notes alongside readings for deeper AI trend analysis.
+- **Persistent AI chat history**: Optionally store chat threads per user and stream Gemini responses for faster perceived latency.
+
